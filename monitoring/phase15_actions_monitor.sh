@@ -59,22 +59,24 @@ for pair in \
   "modernline-events.com|https://modernline-events.com/" \
   "sanaubar.org|https://sanaubar.org/"; do
   d="${pair%%|*}"; u="${pair##*|}"
-  c=$(curl -s -o /dev/null -w '%{http_code}' -L --max-time 25 "$u" || echo 000)
   # Fetch to a FILE (avoids the SIGPIPE/pipefail race that `printf | grep -q`
   # hits on large pages: grep -q exits early -> printf dies with 141 -> pipefail
   # makes the pipeline non-zero and the link is misreported as absent).
+  # Retry on a non-200 status too: the upstream HTML cache occasionally answers
+  # 202/5xx transiently, which must not be reported as a lost backlink.
   bodyfile="/tmp/p15bl.html"
-  ok=0
-  for attempt in 1 2 3; do
-    if curl -s -L --max-time 40 "$u" -o "$bodyfile" && [ -s "$bodyfile" ]; then ok=1; break; fi
-    sleep 2
+  c=000
+  for attempt in 1 2 3 4 5; do
+    c=$(curl -s -o "$bodyfile" -w '%{http_code}' -L --max-time 40 "$u" || echo 000)
+    [ "$c" = "200" ] && [ -s "$bodyfile" ] && break
+    sleep 3
   done
-  if [ "$ok" = 1 ] && grep -qiF "engmohammad.com" "$bodyfile"; then
+  if [ "$c" = "200" ] && grep -qiF "engmohammad.com" "$bodyfile"; then
     LINK=present
   else
     LINK=absent; BL_MISSING=$((BL_MISSING+1))
   fi
-  echo "  fetched $(wc -c < "$bodyfile" 2>/dev/null || echo 0) bytes from $d"
+  echo "  fetched $(wc -c < "$bodyfile" 2>/dev/null || echo 0) bytes from $d (http=$c)"
   [ "$FIRST" = 0 ] && BL_JSON="$BL_JSON,"
   BL_JSON="$BL_JSON{\"domain\":\"$d\",\"http\":$c,\"link\":\"$LINK\"}"
   FIRST=0
