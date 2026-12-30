@@ -14,6 +14,17 @@ be maintainable, fast and secure rather than merely attractive.
 
 ---
 
+## Published mobile apps
+
+Real apps, published and live on Google Play (not concepts or demos):
+
+- **توصيلة (Tawsila)** — smart mobility app for passenger transport in Jordan.
+  → https://play.google.com/store/apps/details?id=com.tawsila.cars
+- **وصلّو (Wsslo)** — platform that connects merchants with drivers to manage and deliver orders.
+  → https://play.google.com/store/apps/details?id=com.waslo.delivery
+
+---
+
 ## What I build
 
 | Area | What that means in practice |
@@ -42,6 +53,15 @@ Each case study below documents the actual problem, the architecture decisions a
 - **[Omran Samih](https://engmohammad.com/work/imran-samih/)** — author portfolio & dashboard
   (Next.js 14 + TypeScript).
 
+Working services offered, each backed by published work:
+[software maintenance](https://engmohammad.com/software-maintenance/) ·
+[project rescue / take-over](https://engmohammad.com/project-rescue/) ·
+[business automation](https://engmohammad.com/business-automation/) ·
+[Laravel development](https://engmohammad.com/laravel-development/) ·
+[Flutter apps](https://engmohammad.com/flutter-app-development/) ·
+[SaaS platforms](https://engmohammad.com/saas-development/) ·
+[API & systems integration](https://engmohammad.com/api-integration/)
+
 ---
 
 ## Engineering resources I wrote
@@ -64,9 +84,21 @@ Operational checklists and frameworks, published in Arabic and English, free to 
 
 ---
 
+## How to verify this work
+
+- Live client and project sites are linked from https://engmohammad.com/work/.
+- Public source for open projects is in my repositories below.
+- The two published Android apps are linked on Google Play (above).
+- Technical articles and checklists are published at https://engmohammad.com/insights/
+  and https://dev.to/engmohammad94.
+
+---
+
 ## Contact
 
 - 🌐 https://engmohammad.com/
 - 💬 WhatsApp / phone / email — see the contact links on the site.
 
 *Independent software engineer · Amman, Jordan · Available for projects in Jordan, the GCC and remotely.*
+
+*Last reviewed: 30 December 2026.*
